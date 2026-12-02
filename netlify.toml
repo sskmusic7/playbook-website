@@ -53,6 +53,11 @@
   status = 200
 
 [[redirects]]
+  from = "/aisha"
+  to = "/aisha.html"
+  status = 200
+
+[[redirects]]
   from = "/clip"
   to = "/clip.html"
   status = 200

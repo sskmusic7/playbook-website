@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building with AI.SHA | A free coding show for children aged 5 to 9</title>
+<meta name="description" content="Short, free episodes in which Aisha explains how coding and AI work, each with a screen-free activity to try together at home.">
+<meta property="og:title" content="Building with AI.SHA">
+<meta property="og:description" content="A free coding and AI show for children aged 5 to 9, with a screen-free activity after every episode.">
+<meta property="og:image" content="https://playbookmpr.com/images/aisha/banner.jpg">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#10143a; --ink2:#1c2260; --sun:#ffd23f; --pink:#ff5fa2; --paper:#ffffff; --text:#1d1f2b; --muted:#555b70; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Nunito, system-ui, sans-serif; color:var(--text); background:var(--paper); line-height:1.6; }
+  h1, h2, h3 { font-family:Fredoka, Nunito, sans-serif; line-height:1.15; margin:0 0 .5em; }
+  a { color:var(--ink2); }
+  .banner { background:var(--ink) url(/images/aisha/banner.jpg) center/cover no-repeat; aspect-ratio:1640/624; max-height:420px; width:100%; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+  .intro { display:flex; gap:20px; align-items:center; margin:-56px 0 24px; }
+  .intro img { width:112px; height:112px; border-radius:50%; border:5px solid var(--sun); background:var(--ink); flex:none; }
+  .intro h1 { font-size:clamp(1.7rem, 4.5vw, 2.4rem); margin:52px 0 0; color:var(--ink); }
+  .lead { font-size:1.15rem; }
+  .watch { display:block; margin:24px 0 8px; }
+  .watch iframe { width:100%; aspect-ratio:16/9; border:0; border-radius:6px; background:#000; }
+  .small { color:var(--muted); font-size:.92rem; }
+  section { margin:44px 0; }
+  .activity { border-left:6px solid var(--sun); padding:4px 0 4px 20px; }
+  .activity ol { padding-left:1.3em; }
+  .activity li { margin:.35em 0; }
+  .ask { background:var(--ink); color:#fff; padding:32px 24px; margin:44px -20px; }
+  .ask h2 { color:var(--sun); }
+  .ask a { color:var(--sun); }
+  label { display:block; font-weight:700; margin:16px 0 6px; }
+  input[type=text], input[type=email], select, textarea { width:100%; font:inherit; padding:12px; border:2px solid #c9cce0; border-radius:4px; background:#fff; color:var(--text); }
+  textarea { min-height:90px; resize:vertical; }
+  .tick { display:flex; gap:10px; align-items:flex-start; font-weight:400; }
+  .tick input { margin-top:6px; width:20px; height:20px; flex:none; }
+  button { margin-top:20px; font:600 1.1rem Fredoka, sans-serif; background:var(--sun); color:var(--ink); border:0; padding:14px 28px; border-radius:4px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .err { color:#ffb3b3; min-height:1.4em; margin-top:10px; }
+  .hp { position:absolute; left:-9999px; }
+  #done { display:none; }
+  footer { padding:32px 0 48px; }
+  @media (min-width:760px) { .ask { margin:44px 0; padding:40px; border-radius:6px; } }
+</style>
+</head>
+<body>
+<div class="banner" role="img" aria-label="Building with AI.SHA: coding and AI for kids aged 5 to 9"></div>
+
+<main class="wrap">
+  <div class="intro">
+    <img src="/images/aisha/aisha.jpg" alt="Aisha, the show's host" width="112" height="112">
+    <h1>Building with AI.SHA</h1>
+  </div>
+
+  <p class="lead">A free show for children aged 5 to 9. In each short episode Aisha explains one idea about coding or AI, and then there is an activity to do together, away from the screen.</p>
+
+  <div class="watch">
+    <iframe src="https://www.youtube-nocookie.com/embed/gXWx6kGqpv4" title="Episode 1: What actually is code?" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <p class="small">Episode 1: What actually is code? All of Season 1 is free on <a href="https://www.youtube.com/playlist?list=PLHA0r95n5RBw" id="playlistLink">YouTube</a>.</p>
+
+  <section class="activity">
+    <h2>Try it together: the robot sandwich</h2>
+    <p>In the episode, Aisha's robot follows the steps for a jam sandwich exactly, so when a step is missing, it goes wrong. This activity shows the same idea at home. It takes about ten minutes and needs no screen.</p>
+    <ol>
+      <li>Your child picks something they do every day, such as brushing their teeth or putting on their shoes.</li>
+      <li>They tell you every step, out loud, in order.</li>
+      <li>You are the robot. Do exactly what they say and nothing more. If they say "put toothpaste on the brush" before "open the toothpaste", act puzzled.</li>
+      <li>Together, find the missing step and add it. Then run the steps again.</li>
+    </ol>
+    <p>The idea behind it: code is a list of instructions, and a computer follows them exactly, one at a time. Finding a missing step is what programmers call fixing a bug.</p>
+  </section>
+
+  <div class="ask" id="join">
+    <h2>Get the next activity by email</h2>
+    <p>One email when a new episode and activity are ready. For parents and carers only. No more than one email a week, and you can unsubscribe at any time.</p>
+
+    <form id="signup" name="aisha-parents" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+      <input type="hidden" name="form-name" value="aisha-parents">
+      <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">
+      <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+
+      <label for="name">Your first name</label>
+      <input type="text" id="name" name="name" autocomplete="given-name" maxlength="60">
+
+      <label for="email">Your email</label>
+      <input type="email" id="email" name="email" autocomplete="email" maxlength="200" required>
+
+      <label for="ages">Your child's age (optional)</label>
+      <select id="ages" name="child_age">
+        <option value="">Prefer not to say</option>
+        <option>3 to 4</option><option>5 to 6</option><option>7 to 8</option><option>9 or older</option>
+      </select>
+
+      <label for="did">Did you try the robot sandwich? What happened? (optional)</label>
+      <textarea id="did" name="what_happened" maxlength="1000" placeholder="For example: she did brushing her teeth and found two missing steps"></textarea>
+
+      <label class="tick"><input type="checkbox" id="consent" name="consent_email" value="yes" required>I am a parent or carer aged 18 or over, and I would like emails about new Building with AI.SHA episodes and activities. I can unsubscribe at any time.</label>
+
+      <button type="submit" id="go">Send me the next activity</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+    <div id="done" tabindex="-1">
+      <h3>Thank you, you're on the list.</h3>
+      <p>The next activity will come to your inbox. In the meantime, <a href="https://www.youtube.com/playlist?list=PLHA0r95n5RBw">Season 1 is on YouTube</a>.</p>
+    </div>
+  </div>
+
+  <footer class="small">
+    <p>Building with AI.SHA is made by <a href="/">Playbook MPR</a> in London. We only use your email to send you the show's updates, we never share it, and we never ask for children's details. See our <a href="/privacy">privacy policy</a>.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('signup'), err = document.getElementById('err'), btn = document.getElementById('go');
+  // Keep the UTM tags from the link so we can see which post or ad each parent came from.
+  var q = new URLSearchParams(location.search);
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (q.get(k)) form[k].value = q.get(k).slice(0, 80); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.textContent = '';
+    var email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Check your email address, it looks incomplete.'; form.email.focus(); return; }
+    if (!form.consent_email.checked) { err.textContent = 'Tick the box so the activity can reach you.'; return; }
+    btn.disabled = true; btn.textContent = 'Sending';
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+      .then(function (r) { if (!r.ok) throw new Error(); form.style.display = 'none'; var d = document.getElementById('done'); d.style.display = 'block'; d.focus(); })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Send me the next activity'; err.textContent = "That didn't send. Check your connection and try again."; });
+  });
+})();
+</script>
+</body>
+</html>
