@@ -80,8 +80,7 @@
     <h2>Get the next activity by email</h2>
     <p>One email when a new episode and activity are ready. For parents and carers only. No more than one email a week, and you can unsubscribe at any time.</p>
 
-    <form id="signup" name="aisha-parents" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
-      <input type="hidden" name="form-name" value="aisha-parents">
+    <form id="signup" novalidate>
       <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">
       <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
 
@@ -117,6 +116,8 @@
 </main>
 
 <script>
+// Aisha Parents Signup Apps Script web app (~/Aisha Autopilot/parents-signup). Fill in after deploy.
+var ENDPOINT = 'APPS_SCRIPT_URL_GOES_HERE';
 (function () {
   var form = document.getElementById('signup'), err = document.getElementById('err'), btn = document.getElementById('go');
   // Keep the UTM tags from the link so we can see which post or ad each parent came from.
@@ -130,9 +131,23 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Check your email address, it looks incomplete.'; form.email.focus(); return; }
     if (!form.consent_email.checked) { err.textContent = 'Tick the box so the activity can reach you.'; return; }
     btn.disabled = true; btn.textContent = 'Sending';
-    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-      .then(function (r) { if (!r.ok) throw new Error(); form.style.display = 'none'; var d = document.getElementById('done'); d.style.display = 'block'; d.focus(); })
-      .catch(function () { btn.disabled = false; btn.textContent = 'Send me the next activity'; err.textContent = "That didn't send. Check your connection and try again."; });
+    var data = {
+      name: form.name.value.trim(), email: email, childAge: form.child_age.value,
+      whatHappened: form.what_happened.value.trim(), consentEmail: true, company: form.company.value,
+      utm_source: form.utm_source.value, utm_medium: form.utm_medium.value,
+      utm_campaign: form.utm_campaign.value, utm_content: form.utm_content.value, page: location.pathname
+    };
+    // text/plain avoids a CORS preflight, so this works with Apps Script (same as /clip).
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (out) {
+        if (!out.ok) throw new Error(out.error || "That didn't go through.");
+        form.style.display = 'none'; var d = document.getElementById('done'); d.style.display = 'block'; d.focus();
+      })
+      .catch(function (x) {
+        btn.disabled = false; btn.textContent = 'Send me the next activity';
+        err.textContent = x && x.message && !/fetch|network|JSON/i.test(x.message) ? x.message : "That didn't send. Check your connection and try again.";
+      });
   });
 })();
 </script>
