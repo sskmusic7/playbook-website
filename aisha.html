@@ -99,19 +99,18 @@
 
   <section class="activity">
     <h2>Try it together: the robot sandwich</h2>
-    <p>In the episode, Aisha's robot follows the steps for a jam sandwich exactly, so when a step is missing, it goes wrong. This activity shows the same idea at home. It takes about ten minutes and needs no screen.</p>
+    <p><strong>10 minutes. You need: bread and jam, or pretend food. No food? Use three socks.</strong></p>
     <ol>
-      <li>Your child picks something they do every day, such as brushing their teeth or putting on their shoes.</li>
-      <li>They tell you every step, out loud, in order.</li>
-      <li>You are the robot. Do exactly what they say and nothing more. If they say "put toothpaste on the brush" before "open the toothpaste", act puzzled.</li>
-      <li>Together, find the missing step and add it. Then run the steps again.</li>
+      <li>Your child tells you, step by step, how to make a jam sandwich (or how to put the socks on a teddy).</li>
+      <li>You are the robot. Do exactly what they say and nothing more.</li>
+      <li>When it goes wrong, find the missing step together, then try again.</li>
     </ol>
-    <p>The idea behind it: code is a list of instructions, and a computer follows them exactly, one at a time. Finding a missing step is what programmers call fixing a bug.</p>
+    <p>Code is a list of exact instructions. Fixing a missing step is called debugging.</p>
   </section>
 
   <div class="ask" id="join">
-    <h2>Get the next activity by email</h2>
-    <p>One email when a new episode and activity are ready. For parents and carers only. No more than one email a week, and you can unsubscribe at any time.</p>
+    <h2>Get 10 free activities. No printer needed.</h2>
+    <p>One short activity by email now, two more this week, then one a week. Each takes about ten minutes, with things you already have at home. For parents and carers only. Unsubscribe at any time.</p>
 
     <form id="signup" novalidate>
       <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">
@@ -129,17 +128,17 @@
         <option>Under 3</option><option>3 to 4</option><option>5 to 6</option><option>7 to 8</option><option>9 to 12</option><option>13 or older</option>
       </select>
 
-      <label for="did">Did you try the robot sandwich? What happened? (optional)</label>
+      <label for="did">Already tried the robot sandwich? What happened? (optional)</label>
       <textarea id="did" name="what_happened" maxlength="1000" placeholder="For example: she did brushing her teeth and found two missing steps"></textarea>
 
       <label class="tick"><input type="checkbox" id="consent" name="consent_email" value="yes" required>I am a parent or carer aged 18 or over, and I would like emails about new Building with Aisha episodes and activities. I can unsubscribe at any time.</label>
 
-      <button type="submit" id="go">Send me the next activity</button>
+      <button type="submit" id="go">Send me the activities</button>
       <div class="err" id="err" role="alert"></div>
     </form>
     <div id="done" tabindex="-1">
       <h3>Thank you, you're on the list.</h3>
-      <p>The next activity will come to your inbox. In the meantime, <a href="https://www.youtube.com/playlist?list=PLHA0r95n5RBw">Season 1 is on YouTube</a>.</p>
+      <p>Your first activity is on its way to your inbox. In the meantime, <a href="https://www.youtube.com/playlist?list=PLHA0r95n5RBw">Season 1 is on YouTube</a>.</p>
     </div>
   </div>
 
@@ -179,7 +178,7 @@ var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxTS-4m2AuNI-k6TzIMIZl-A
         form.style.display = 'none'; var d = document.getElementById('done'); d.style.display = 'block'; d.focus();
       })
       .catch(function (x) {
-        btn.disabled = false; btn.textContent = 'Send me the next activity';
+        btn.disabled = false; btn.textContent = 'Send me the activities';
         err.textContent = x && x.message && !/fetch|network|JSON/i.test(x.message) ? x.message : "That didn't send. Check your connection and try again.";
       });
   });
