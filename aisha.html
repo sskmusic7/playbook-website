@@ -57,6 +57,13 @@
   .top nav a { color:#fff; text-decoration:none; }
   .top nav a:hover { color:var(--sun); }
   .follow { display:flex; gap:18px; flex-wrap:wrap; font-weight:700; }
+  .also { border-left:6px solid var(--pink); padding:4px 0 4px 20px; }
+  .cards { display:grid; gap:12px; margin-top:16px; }
+  @media (min-width:600px) { .cards { grid-template-columns:1fr 1fr; } }
+  .card { display:block; padding:16px 18px; border:2px solid var(--ink2); border-radius:6px; text-decoration:none; color:var(--text); }
+  .card strong { display:block; font:600 1.1rem Fredoka, sans-serif; color:var(--ink); }
+  .card span { color:var(--muted); font-size:.95rem; }
+  .card:hover, .card:focus { background:var(--sun); }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -86,6 +93,7 @@
     <nav aria-label="Building with Aisha on other sites">
       <a href="https://www.youtube.com/@inamedmyselfaisha" rel="me noopener" target="_blank">YouTube</a>
       <a href="https://www.facebook.com/profile.php?id=61596126614954" rel="me noopener" target="_blank">Facebook</a>
+      <a href="#little-ones">Ages 2 to 4</a>
       <a href="#join">Activities by email</a>
     </nav>
   </div>
@@ -115,6 +123,18 @@
       <li>When it goes wrong, find the missing step together, then try again.</li>
     </ol>
     <p>Code is a list of exact instructions. Fixing a missing step is called debugging.</p>
+  </section>
+
+  <section class="also" id="little-ones">
+    <h2>Also from Aisha: for younger children</h2>
+    <p>Got a little one aged 2 to 4? <strong>Aisha's Tiny Tech Words</strong> is a separate, gentler series of first words for toddlers. Aisha shows a real photo of an everyday object, says the word, and plays with its first sound.</p>
+    <div class="watch">
+      <iframe src="https://www.youtube-nocookie.com/embed/JFCFeE3iD7U" title="Aisha's Tiny Tech Words: Tech at Home" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://www.youtube.com/playlist?list=PLJ2OfHbmTAyk" target="_blank" rel="noopener"><strong>Watch Tiny Tech Words</strong><span>10 free episodes on YouTube</span></a>
+      <a class="card" href="https://aisha-tiny-tech-play.sskmusic7.workers.dev" target="_blank" rel="noopener"><strong>Open the Tiny Tech Playroom</strong><span>Tap a picture to hear the word. No account, nothing collected.</span></a>
+    </div>
   </section>
 
   <div class="ask" id="join">
